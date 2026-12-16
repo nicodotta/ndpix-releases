@@ -41,8 +41,6 @@ Available as a **Universal macOS app**, a **64-bit Windows installer**, and a **
 
 ## Downloads
 
-> **Latest published release:** **NDPix 1.3.1** — [View release](https://github.com/nicodotta/ndpix-releases/releases/tag/v1.3.1)
-
 Download the latest version directly from GitHub Releases:
 
 👉 **[Browse All Published Releases](https://github.com/nicodotta/ndpix-releases/releases)**
