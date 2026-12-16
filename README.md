@@ -5,9 +5,10 @@
 **A focused desktop RAW photo editor and digital asset manager made by a photographer for photographers.**  
 *Organize, develop, and export your photos without friction. Your originals are never touched.*
 
-[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows-blue.svg)](#system-requirements)
+[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-blue.svg)](#system-requirements)
 [![macOS](https://img.shields.io/badge/macOS-14%2B%20Sonoma%20(Universal)-000000.svg?logo=apple)](#system-requirements)
 [![Windows](https://img.shields.io/badge/Windows-10%20(1809%2B)%20%2F%2011%20(64--bit)-0078D6.svg?logo=windows)](#system-requirements)
+[![Linux](https://img.shields.io/badge/Linux-x86__64%20AppImage-FCC624.svg?logo=linux&logoColor=black)](#system-requirements)
 [![License](https://img.shields.io/badge/License-Proprietary%20%2B%20LGPL%2FCDDL%20Disclosures-green.svg)](#third-party-source-disclosure)
 [![Offline](https://img.shields.io/badge/Privacy-100%25%20Offline%20%26%20Local-success.svg)](#privacy--core-values)
 
@@ -31,12 +32,16 @@
 
 **NDPix** is built from years of real-world photography experience in the field and at the desk. Unlike cloud-tethered or bloated editors, NDPix runs **100% offline**, never touches your original RAW or raster files, and delivers a calm, responsive, desktop-first workspace designed to keep you in the flow.
 
+Available as a **Universal macOS app**, a **64-bit Windows installer**, and a **self-updating x86_64 Linux AppImage** (with a portable Linux ZIP fallback).
+
 - 🌐 **Official Website:** [nicodottaphoto.com/ndpix-photo-editor](https://nicodottaphoto.com/ndpix-photo-editor/)
 - 📦 **Releases & Binary Hosting:** [github.com/nicodotta/ndpix-releases/releases](https://github.com/nicodotta/ndpix-releases/releases)
 
 ---
 
 ## Downloads
+
+> **Latest published release:** **NDPix 1.3.1** — [View release](https://github.com/nicodotta/ndpix-releases/releases/tag/v1.3.1)
 
 Download the latest version directly from GitHub Releases:
 
@@ -48,9 +53,26 @@ Download the latest version directly from GitHub Releases:
 | :--- | :--- | :--- | :--- |
 | **macOS** | **`NDPix-<version>.dmg`** | Universal (`arm64` Apple Silicon + `x86_64` Intel) | macOS 14 (Sonoma) or newer |
 | **Windows** | **`NDPixSetup-<version>.exe`** | 64-bit (`x64`) | Windows 10 (version 1809+) or Windows 11 |
+| **Linux** | **`NDPix-linux-<version>-x86_64.AppImage`** | 64-bit (`x86_64`) | glibc 2.39+ (Ubuntu 24.04+, Linux Mint 22.x, Debian 13) with FUSE 2 |
 
-* **macOS Installation:** Open `NDPix-<version>.dmg` and drag the **NDPix** icon into your `Applications` folder.  
+* **macOS Installation:** Open `NDPix-<version>.dmg` and drag the **NDPix** icon into your `Applications` folder.
 * **Windows Installation:** Run `NDPixSetup-<version>.exe` and follow the setup wizard.
+* **Linux Installation:** Make the AppImage executable (`chmod +x NDPix-linux-<version>-x86_64.AppImage` or **Properties → Permissions → Allow executing file as a program**) and open it. The AppImage is a single self-updating file; no administrator installation is required.
+
+<details>
+<summary><strong>Linux AppImage & FUSE 2 Tip</strong></summary>
+
+The AppImage uses FUSE 2. If double-clicking does nothing or you see `dlopen(): error loading libfuse.so.2`, install FUSE 2 once:
+
+```bash
+# Ubuntu 24.04 / Linux Mint 22.x
+sudo apt install libfuse2t64
+```
+
+On other supported distros (glibc 2.39+), install the equivalent **FUSE 2** package for your distro.
+
+If you cannot install FUSE, run the AppImage with `--appimage-extract-and-run`, or download **`NDPix-linux.zip`**: extract it and launch `NDPix` to install into `~/.local/opt/ndpix` with a desktop entry and `uninstall-ndpix.sh`. The portable ZIP does not need FUSE.
+</details>
 
 <details>
 <summary><strong>Windows SmartScreen Tip (First-time launch)</strong></summary>
@@ -68,7 +90,19 @@ The assets also include `.zip` archives consumed automatically by the background
 - `NDPix-windows.zip`: Technical payload used by the Windows in-app updater.
 - `NDPix-windows-legacy.zip`: Migration bridge for upgrading older Windows installations.
 
-*(Manual downloads or new installations should always use the `.dmg` or `.exe` installers above).*
+On **Linux**, the `NDPix-linux-<version>-x86_64.AppImage` is the main download and replaces itself in place through the in-app updater (keeping a `.bak` of the previous file). `NDPix-linux.zip` is the portable/no-FUSE fallback and self-installs to `~/.local/opt/ndpix`.
+
+*(Manual downloads or new installations should always use the `.dmg`, `.exe` or `.AppImage` above).*
+
+---
+
+## System Requirements
+
+| Platform | Supported versions | Notes |
+| :--- | :--- | :--- |
+| **macOS** | macOS 14 Sonoma or newer | Universal build for Apple Silicon and Intel Macs |
+| **Windows** | Windows 10 (version 1809+) or Windows 11 | 64-bit (`x64`) |
+| **Linux** | `x86_64`, glibc **2.39+** — Ubuntu 24.04/26.04, Linux Mint 22.x, Debian 13 | AppImage needs **FUSE 2**; `NDPix-linux.zip` portable fallback needs no FUSE. Tested on Ubuntu 24.04.5. |
 
 ---
 
@@ -128,6 +162,9 @@ shasum -a 256 -c NDPix-<version>.dmg.sha256
 
 # Windows (PowerShell)
 Get-FileHash .\NDPixSetup-<version>.exe -Algorithm SHA256
+
+# Linux (Terminal)
+sha256sum -c NDPix-linux-<version>-x86_64.AppImage.sha256
 ```
 
 ---
@@ -138,8 +175,8 @@ NDPix is proprietary commercial software. This repository does not publish the N
 
 In compliance with open-source licenses governing third-party libraries dynamically linked with NDPix (such as GNU LGPL v3.0 and CDDL 1.0):
 * The [`source-disclosure/`](./source-disclosure/) directory records the source disclosure manifest (`source-disclosure-manifest.json`) and replacement instructions for each release.
-* Upstream source archives for covered libraries (including Qt 6 submodules and LibRaw) and their matching `.sha256` files are published as downloadable assets under each [GitHub Release](https://github.com/nicodotta/ndpix-releases/releases).
-* Full legal notices and source offers are included inside the application bundle (`Contents/Resources/legal/` on macOS, `legal/` on Windows) and accessible via **About > Open Source Notices**.
+* Upstream source archives for covered libraries (including Qt 6 submodules, LibRaw and libsecret for Linux) and their matching `.sha256` files are published as downloadable assets under each [GitHub Release](https://github.com/nicodotta/ndpix-releases/releases).
+* Full legal notices and source offers are included inside the application bundle (`Contents/Resources/legal/` on macOS, `legal/` on Windows and Linux) and accessible via **About > Open Source Notices**.
 
 ---
 
