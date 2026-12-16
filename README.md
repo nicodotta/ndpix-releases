@@ -133,7 +133,7 @@ On **Linux**, the `NDPix-linux-<version>-x86_64.AppImage` is the main download a
 ### 📂 Organization Without Friction
 
 <p align="center">
-  <img width="1320" height="1009" alt="NDPix Photo Library Grid with RAW files and stacks" src="./assets/images/ndpix-tour-1-library.webp" />
+  <img width="1320" height="861" alt="NDPix Photo Library Bento Grid with photo stacks" src="./assets/images/ndpix-tour-1-library.webp" />
 </p>
 
 * **Zero-import workflow:** Open any folder on your drive or memory card instantly — no long catalog import steps.
