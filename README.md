@@ -172,7 +172,7 @@ sha256sum -c NDPix-linux-<version>-x86_64.AppImage.sha256
 NDPix is proprietary commercial software. This repository does not publish the NDPix application source code.
 
 In compliance with open-source licenses governing third-party libraries dynamically linked with NDPix (such as GNU LGPL v3.0 and CDDL 1.0):
-* The [`source-disclosure/`](./source-disclosure/) directory records the source disclosure manifest (`source-disclosure-manifest.json`) and replacement instructions for each release.
+* The [`source-disclosure/`](./source-disclosure/) directory records the source disclosure manifest (`source-disclosure-manifest.json`) and per-library source details and SHA-256 hashes for each release; Qt library replacement instructions are included in `Qt-source-offer.txt` inside each application bundle.
 * Upstream source archives for covered libraries (including Qt 6 submodules, LibRaw and libsecret for Linux) and their matching `.sha256` files are published as downloadable assets under each [GitHub Release](https://github.com/nicodotta/ndpix-releases/releases).
 * Full legal notices and source offers are included inside the application bundle (`Contents/Resources/legal/` on macOS, `legal/` on Windows and Linux) and accessible via **About > Open Source Notices**.
 
