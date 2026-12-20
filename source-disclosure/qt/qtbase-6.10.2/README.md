@@ -1,6 +1,6 @@
 # Qt Base 6.10.2 Source Disclosure
 
-NDPix macOS and Linux 1.3.1 ship Qt Base 6.10.2 under LGPLv3.
+NDPix Windows 1.3.2 ships Qt Base 6.10.2 under LGPLv3.
 
 NDPix modifications to Qt: none.
 
