@@ -1,6 +1,6 @@
 # Qt Translations 6.10.2 Source Disclosure
 
-NDPix Windows 1.3.2 ships Qt Translations 6.10.2 under LGPLv3.
+NDPix Windows and macOS 1.3.2 ship Qt Translations 6.10.2 under LGPLv3.
 
 NDPix modifications to Qt: none.
 
